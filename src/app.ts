@@ -25,7 +25,7 @@ export function createApp() {
   app.use(express.static(publicDir));
   app.use("/uploads", express.static(uploadsDir));
 
-  /// api
+
   app.use("/api/auth", authRouter);
   app.use("/api/collections/:collectionId/cards", checkAuth, flashcardsRouter);
   app.use("/api/collections", checkAuth, collectionsRouter);
