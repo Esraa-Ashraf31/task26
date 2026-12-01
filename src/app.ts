@@ -21,7 +21,7 @@ export function createApp() {
     next();
   });
 
-  /// static files: pages + compiled client js + uploaded images
+ 
   app.use(express.static(publicDir));
   app.use("/uploads", express.static(uploadsDir));
 
@@ -30,7 +30,7 @@ export function createApp() {
   app.use("/api/collections/:collectionId/cards", checkAuth, flashcardsRouter);
   app.use("/api/collections", checkAuth, collectionsRouter);
 
-  /// unknown api route
+ 
   app.use("/api", (_req, res) => {
     res.status(404).json({
       error: "Route not found",

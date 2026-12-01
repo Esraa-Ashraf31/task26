@@ -52,7 +52,7 @@ async function main() {
     throw new Error("could not create demo user");
   }
 
-  /// start fresh for the demo user (flashcards are removed by the cascade)
+
   await db.delete(collections).where(eq(collections.user_id, user.id));
 
   for (const item of demoCollections) {

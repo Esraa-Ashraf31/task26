@@ -118,7 +118,7 @@ authRouter.get("/me", checkAuth, async (req, res) => {
     .where(eq(users.id, req.user!.id))
     .limit(1);
 
-  /// token is valid but the user was deleted
+ 
   if (!user) {
     throw new AuthError();
   }

@@ -3,7 +3,7 @@ import { db } from "../db/index.ts";
 import { collections, flashcards } from "../db/schema.ts";
 import { NotFoundError } from "./errors.ts";
 
-/// returns the collection only if it belongs to the user, otherwise 404
+
 export async function requireOwnedCollection(
   collectionId: number,
   userId: number,
@@ -23,7 +23,7 @@ export async function requireOwnedCollection(
   return collection;
 }
 
-/// returns the flashcard only if its collection belongs to the user otherwise 404
+
 export async function requireOwnedFlashcard(
   collectionId: number,
   cardId: number,

@@ -26,7 +26,7 @@ const backText = z
   .min(1, "Back text is required")
   .max(2000, "Back text must be at most 2000 characters");
 
-/// boolean | "true" | "false"  ->  boolean
+
 const removeFlag = z
   .union([z.boolean(), z.enum(["true", "false"])])
   .transform((value) => value === true || value === "true");
