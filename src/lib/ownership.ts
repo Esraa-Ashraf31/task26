@@ -23,7 +23,7 @@ export async function requireOwnedCollection(
   return collection;
 }
 
-/// returns the flashcard only if its collection belongs to the user, otherwise 404
+/// returns the flashcard only if its collection belongs to the user otherwise 404
 export async function requireOwnedFlashcard(
   collectionId: number,
   cardId: number,

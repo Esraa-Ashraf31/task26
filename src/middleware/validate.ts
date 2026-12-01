@@ -8,7 +8,6 @@ export function validateBody(schema: z.ZodType): RequestHandler {
     const result = schema.safeParse(body);
 
     if (result.success) {
-      /// keep the cleaned data (trimmed, lowercased, ...)
       req.body = result.data;
       next();
     } else {

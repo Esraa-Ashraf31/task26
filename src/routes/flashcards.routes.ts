@@ -24,8 +24,7 @@ import {
   updateFlashcardSchema,
 } from "../validation-schemas/flashcards.ts";
 
-/// mounted in app.ts as: app.use("/api/collections/:collectionId/cards", checkAuth, flashcardsRouter)
-/// mergeParams -> we can read :collectionId from the parent path
+
 export const flashcardsRouter = express.Router({ mergeParams: true });
 
 flashcardsRouter.get(
@@ -59,7 +58,7 @@ flashcardsRouter.post(
     try {
       await requireOwnedCollection(p.collectionId, req.user!.id);
 
-      /// body is validated here (not with validateBody) because multer parses it first
+      
       const result = insertFlashcardSchema.safeParse(req.body ?? {});
 
       if (!result.success) {
@@ -88,7 +87,7 @@ flashcardsRouter.post(
         card: mapFlashcard(card),
       });
     } catch (error) {
-      /// anything failed -> remove the uploaded images
+      
       await cleanupUploaded(files);
       throw error;
     }
@@ -142,7 +141,7 @@ flashcardsRouter.patch(
       if (data.frontText !== undefined) updates.front_text = data.frontText;
       if (data.backText !== undefined) updates.back_text = data.backText;
 
-      /// a new image replaces the old one, otherwise check the remove flag
+      
       const replaceFront = Boolean(frontFile) || data.removeFrontImage === true;
       const replaceBack = Boolean(backFile) || data.removeBackImage === true;
 
@@ -164,7 +163,7 @@ flashcardsRouter.patch(
         throw new Error("could not update flashcard");
       }
 
-      /// remove old images from disk only after the DB update succeeded
+      
       if (replaceFront) await deleteImage(existing.front_image_path);
       if (replaceBack) await deleteImage(existing.back_image_path);
 

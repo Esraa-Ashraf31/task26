@@ -33,7 +33,7 @@ export const upload = multer({
   },
 });
 
-/// accepts frontImage and backImage (one file each)
+
 export const cardImages = upload.fields([
   { name: "frontImage", maxCount: 1 },
   { name: "backImage", maxCount: 1 },
@@ -58,7 +58,7 @@ export function getUploadedFiles(req: Request) {
   return files;
 }
 
-/// delete one stored image (ignore if it does not exist)
+
 export async function deleteImage(filename: string | null | undefined) {
   if (!filename) return;
 
@@ -67,7 +67,7 @@ export async function deleteImage(filename: string | null | undefined) {
   } catch {}
 }
 
-/// delete files multer already saved (used when the request fails)
+
 export async function cleanupUploaded(files: Express.Multer.File[]) {
   await Promise.all(files.map((file) => deleteImage(file.filename)));
 }

@@ -27,7 +27,7 @@ const cookieOptions: CookieOptions = {
   secure: safeEnv.NODE_ENV === "production",
 };
 
-/// sign the JWT and put it in the flashcards_token cookie (7 days)
+
 function setTokenCookie(res: express.Response, tokenPayload: TokenUser) {
   const token = jwt.sign(tokenPayload, safeEnv.JWT_SECRET, {
     expiresIn: "7d",

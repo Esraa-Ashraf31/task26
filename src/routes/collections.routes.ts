@@ -13,7 +13,7 @@ import {
   type CollectionBody,
 } from "../validation-schemas/collections.ts";
 
-/// mounted in app.ts as: app.use("/api/collections", checkAuth, collectionsRouter)
+
 export const collectionsRouter = express.Router();
 
 async function getCardCount(collectionId: number) {
@@ -121,7 +121,7 @@ collectionsRouter.delete(
 
     await requireOwnedCollection(p.collectionId, req.user!.id);
 
-    /// get image names before the cascade removes the flashcards
+    
     const cards = await db
       .select({
         front: flashcards.front_image_path,

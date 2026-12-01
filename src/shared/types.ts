@@ -1,5 +1,3 @@
-/// ---------- DTOs (what the API returns) ----------
-
 export interface UserDto {
   id: number;
   email: string;
@@ -25,15 +23,10 @@ export interface FlashcardDto {
   updatedAt: string;
 }
 
-/// ---------- Error response ----------
-
 export interface ApiErrorResponse {
   error: string;
   details?: unknown;
 }
-
-/// ---------- Socket.IO event types ----------
-/// (types only — the client already uses them; the Socket.IO server is not implemented)
 
 export interface StudyPresencePayload {
   count: number;

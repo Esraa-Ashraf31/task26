@@ -5,7 +5,6 @@ import type {
   UserDto,
 } from "../shared/types.ts";
 
-/// password_hash is never returned
 export function mapUser(row: User): UserDto {
   return {
     id: row.id,

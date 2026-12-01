@@ -4,7 +4,7 @@ import { ApplicationError } from "../lib/errors.ts";
 import type { ApiErrorResponse } from "../shared/types.ts";
 
 export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
-  /// multer errors (file too large, unexpected field, ...)
+
   if (err instanceof multer.MulterError) {
     if (err.code === "LIMIT_FILE_SIZE") {
       return res.status(400).json({

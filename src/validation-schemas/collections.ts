@@ -18,7 +18,7 @@ export const insertCollectionSchema = createInsertSchema(collections, {
       .max(100, "Title must be at most 100 characters"),
 }).pick({ title: true });
 
-/// rename uses the same rules (title is required)
+
 export const updateCollectionSchema = insertCollectionSchema;
 
 export type CollectionParams = z.infer<typeof collectionParamsSchema>;
